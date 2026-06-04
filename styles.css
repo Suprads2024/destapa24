@@ -64,6 +64,95 @@ body {
 }
 html { overflow-x: clip; }
 
+
+/* =========================================================
+   WHATSAPP FLOTANTE (desktop)
+   ========================================================= */
+.wa-float {
+  /* oculto en mobile — ya existe la barra fija abajo */
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .wa-float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #1F8A5B;
+    color: #fff;
+    box-shadow:
+      0 10px 24px rgba(31, 138, 91, .35),
+      0 2px 8px rgba(11, 31, 38, .15);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .wa-float::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: rgba(31, 138, 91, .35);
+    animation: waPulse 2.4s ease-out infinite;
+    z-index: -1;
+  }
+  .wa-float:hover {
+    background: #228e5f;
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 28px rgba(31, 138, 91, .42),
+      0 4px 10px rgba(11, 31, 38, .18);
+  }
+  .wa-float svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* tooltip al hover */
+  .wa-float__tip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(6px);
+    background: #0B1F26;
+    color: #F6F4EF;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    box-shadow: 0 6px 16px rgba(11, 31, 38, .2);
+  }
+  .wa-float__tip::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-left-color: #0B1F26;
+  }
+  .wa-float:hover .wa-float__tip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@keyframes waPulse {
+  0%   { transform: scale(1);   opacity: .6; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
 @media (min-width: 860px) {
   body { padding-bottom: 0; }
 }
@@ -312,7 +401,7 @@ p  { margin: 0; text-wrap: pretty; }
   .hero__inner {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 56px;
-    padding: 88px 0 96px;
+    padding: 50px 0 66px;
   }
 }
 
